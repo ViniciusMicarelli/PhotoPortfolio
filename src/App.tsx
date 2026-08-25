@@ -199,14 +199,20 @@ function App() {
           <StoryStack stories={content.stories.items} ariaLabel={content.stories.regionLabel} />
         </section>
 
-        <section className="archive" data-cursor-theme="light" aria-labelledby="archive-title">
+        <section id="arquivo" className="archive" data-cursor-theme="light" aria-labelledby="archive-title">
           <div className="archive__header">
             <Reveal from="left"><p className="eyebrow">{content.archive.eyebrow}</p><AnimatedTitle id="archive-title" lines={content.archive.title} className="display-title display-title--archive" /></Reveal>
             <Reveal className="archive__copy" from="right"><p>{content.archive.copy}</p><span>{content.labels.archiveCount}</span></Reveal>
           </div>
           <ContactSheet
             items={content.archive.items}
-            labels={{ open: content.archive.openLabel, close: content.archive.closeLabel, previous: content.archive.previousLabel, next: content.archive.nextLabel }}
+            labels={{
+              open: content.archive.openLabel,
+              close: content.archive.closeLabel,
+              previous: content.archive.previousLabel,
+              next: content.archive.nextLabel,
+              navigation: content.archive.navigationLabel,
+            }}
           />
         </section>
 
@@ -215,7 +221,7 @@ function App() {
           <FilmStrip items={content.archive.items} />
         </section>
 
-        <section className="featured" data-cursor-theme="dark" aria-labelledby="featured-title">
+        <section id="destaques" className="featured" data-cursor-theme="dark" aria-labelledby="featured-title">
           <Reveal className="featured__heading" from="left">
             <p className="eyebrow eyebrow--light">{content.featured.eyebrow}</p>
             <AnimatedTitle id="featured-title" lines={content.featured.title} className="display-title display-title--featured" />
@@ -261,7 +267,7 @@ function App() {
           </div>
         </section>
 
-        <section className="darkroom" data-cursor-theme="dark" aria-labelledby="darkroom-title">
+        <section id="laboratorio" className="darkroom" data-cursor-theme="dark" aria-labelledby="darkroom-title">
           <Reveal className="darkroom__copy" from="right">
             <p className="eyebrow eyebrow--light">{content.darkroom.eyebrow}</p>
             <AnimatedTitle id="darkroom-title" lines={content.darkroom.title} className="display-title display-title--darkroom" />

@@ -16,30 +16,53 @@ export default function StoryStack({ stories, ariaLabel }: Props) {
     const root = rootRef.current
     if (!root || reduced) return
     const cards = gsap.utils.toArray<HTMLElement>('.story-stack__item', root)
+    const media = gsap.matchMedia()
     const context = gsap.context(() => {
-      cards.forEach((card, index) => {
-        const surface = card.querySelector<HTMLElement>('.story-stack__surface')
-        const image = card.querySelector<HTMLElement>('.story-stack__image img')
-        const next = cards[index + 1]
-        if (!surface || !image) return
+      media.add('(min-width: 761px)', () => {
+        cards.forEach((card, index) => {
+          const surface = card.querySelector<HTMLElement>('.story-stack__surface')
+          const image = card.querySelector<HTMLElement>('.story-stack__image img')
+          const next = cards[index + 1]
+          if (!surface || !image) return
 
-        gsap.fromTo(surface,
-          { x: index % 2 ? 86 : -86, opacity: 0, rotateZ: index % 2 ? 1 : -1 },
-          { x: 0, opacity: 1, rotateZ: 0, ease: 'none', scrollTrigger: {
-            trigger: card, start: 'top 92%', end: 'top 55%', scrub: .65, invalidateOnRefresh: true,
-          } },
-        )
-        gsap.fromTo(image, { scale: 1.09 }, { scale: 1, ease: 'none', scrollTrigger: {
-          trigger: card, start: 'top bottom', end: 'bottom top', scrub: true,
-        } })
-        if (next) {
-          gsap.to(surface, { scale: .955, filter: 'brightness(.7) saturate(.74)', ease: 'none', scrollTrigger: {
-            trigger: next, start: 'top 88%', end: 'top 16%', scrub: true, invalidateOnRefresh: true,
+          gsap.fromTo(surface,
+            { x: index % 2 ? 86 : -86, opacity: 0, rotateZ: index % 2 ? 1 : -1 },
+            { x: 0, opacity: 1, rotateZ: 0, ease: 'none', scrollTrigger: {
+              trigger: card, start: 'top 92%', end: 'top 55%', scrub: .65, invalidateOnRefresh: true,
+            } },
+          )
+          gsap.fromTo(image, { scale: 1.09 }, { scale: 1, ease: 'none', scrollTrigger: {
+            trigger: card, start: 'top bottom', end: 'bottom top', scrub: true,
           } })
-        }
+          if (next) {
+            gsap.to(surface, { scale: .955, filter: 'brightness(.7) saturate(.74)', ease: 'none', scrollTrigger: {
+              trigger: next, start: 'top 88%', end: 'top 16%', scrub: true, invalidateOnRefresh: true,
+            } })
+          }
+        })
+      })
+
+      media.add('(max-width: 760px)', () => {
+        cards.forEach((card, index) => {
+          const surface = card.querySelector<HTMLElement>('.story-stack__surface')
+          const image = card.querySelector<HTMLElement>('.story-stack__image img')
+          if (!surface || !image) return
+          gsap.fromTo(surface,
+            { y: 58, opacity: 0, scale: .965, rotateZ: index % 2 ? .5 : -.5 },
+            { y: 0, opacity: 1, scale: 1, rotateZ: 0, duration: .9, ease: 'power4.out', scrollTrigger: {
+              trigger: card, start: 'top 88%', once: true,
+            } },
+          )
+          gsap.fromTo(image, { scale: 1.1, yPercent: -3 }, { scale: 1.025, yPercent: 3, ease: 'none', scrollTrigger: {
+            trigger: card, start: 'top bottom', end: 'bottom top', scrub: .65,
+          } })
+        })
       })
     }, root)
-    return () => context.revert()
+    return () => {
+      media.revert()
+      context.revert()
+    }
   }, [reduced, stories])
 
   return (

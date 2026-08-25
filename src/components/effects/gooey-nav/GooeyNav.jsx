@@ -9,13 +9,15 @@ const GooeyNav = ({
   particleR = 100,
   timeVariance = 300,
   colors = [1, 2, 3, 1, 2, 3, 1, 4],
-  initialActiveIndex = 0
+  initialActiveIndex = 0,
+  activeIndex: controlledActiveIndex
 }) => {
   const containerRef = useRef(null);
   const navRef = useRef(null);
   const filterRef = useRef(null);
   const textRef = useRef(null);
-  const [activeIndex, setActiveIndex] = useState(initialActiveIndex);
+  const [internalActiveIndex, setInternalActiveIndex] = useState(initialActiveIndex);
+  const activeIndex = controlledActiveIndex ?? internalActiveIndex;
 
   const noise = (n = 1) => n / 2 - Math.random() * n;
 
@@ -97,7 +99,7 @@ const GooeyNav = ({
     const liEl = e.currentTarget;
     if (activeIndex === index) return;
 
-    setActiveIndex(index);
+    if (controlledActiveIndex === undefined) setInternalActiveIndex(index);
     updateEffectPosition(liEl);
 
     if (filterRef.current) {
@@ -151,7 +153,7 @@ const GooeyNav = ({
       <nav>
         <ul ref={navRef}>
           {items.map((item, index) => (
-            <li key={index} className={activeIndex === index ? 'active' : ''}>
+            <li key={item.href ?? index} className={activeIndex === index ? 'active' : ''}>
               <a href={item.href} data-cursor-target onClick={e => handleClick(e, index)} onKeyDown={e => handleKeyDown(e, index)}>
                 {item.label}
               </a>

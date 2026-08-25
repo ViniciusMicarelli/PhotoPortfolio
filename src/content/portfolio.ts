@@ -78,6 +78,7 @@ export type PortfolioContent = {
     closeLabel: string
     previousLabel: string
     nextLabel: string
+    navigationLabel: string
     items: Photo[]
   }
   featured: {
@@ -144,7 +145,10 @@ const pt: PortfolioContent = {
   nav: [
     { label: 'Início', href: '#inicio' },
     { label: 'Histórias', href: '#historias' },
+    { label: 'Arquivo', href: '#arquivo' },
+    { label: 'Destaques', href: '#destaques' },
     { label: 'Processo', href: '#processo' },
+    { label: 'Laboratório', href: '#laboratorio' },
     { label: 'Sobre', href: '#sobre' },
     { label: 'Contato', href: '#contato' },
   ],
@@ -208,6 +212,7 @@ const pt: PortfolioContent = {
     title: ['Um arquivo', 'de pequenos espantos.'],
     copy: 'Fragmentos de dias comuns que encontraram uma forma de continuar existindo.',
     openLabel: 'Abrir fotografia', closeLabel: 'Fechar fotografia', previousLabel: 'Fotografia anterior', nextLabel: 'Próxima fotografia',
+    navigationLabel: 'Role, deslize ou use as setas',
     items: [
       { src: images.woman, alt: 'Mulher olhando diretamente para a câmera', caption: 'Serena', location: 'Retrato / 01' },
       { src: images.family, alt: 'Amigos reunidos ao ar livre', caption: 'Perto', location: 'Afeto / 02' },
@@ -275,7 +280,9 @@ const en: PortfolioContent = {
   brand: { name: 'Light That Remains', descriptor: 'Intimate photography' },
   nav: [
     { label: 'Home', href: '#inicio' }, { label: 'Stories', href: '#historias' },
-    { label: 'Process', href: '#processo' }, { label: 'About', href: '#sobre' },
+    { label: 'Archive', href: '#arquivo' }, { label: 'Highlights', href: '#destaques' },
+    { label: 'Process', href: '#processo' }, { label: 'Darkroom', href: '#laboratorio' },
+    { label: 'About', href: '#sobre' },
     { label: 'Contact', href: '#contato' },
   ],
   languageLabel: 'Change language to Portuguese', menuLabel: 'Open menu', closeLabel: 'Close menu',
@@ -316,6 +323,7 @@ const en: PortfolioContent = {
     eyebrow: 'Contact sheet / 2026', title: ['An archive', 'of small wonders.'],
     copy: 'Fragments of ordinary days that found a way to keep existing.',
     openLabel: 'Open photograph', closeLabel: 'Close photograph', previousLabel: 'Previous photograph', nextLabel: 'Next photograph',
+    navigationLabel: 'Scroll, swipe, or use the arrows',
     items: [
       { src: images.woman, alt: 'Woman looking directly into the camera', caption: 'Serene', location: 'Portrait / 01' },
       { src: images.family, alt: 'Friends gathered outside', caption: 'Close', location: 'Affection / 02' },
