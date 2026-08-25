@@ -1,0 +1,69 @@
+import { useLayoutEffect, useRef, type CSSProperties } from 'react'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import type { Story } from '@/content/portfolio'
+import { useReducedMotion } from '@/hooks/useReducedMotion'
+
+gsap.registerPlugin(ScrollTrigger)
+
+type Props = { stories: Story[]; ariaLabel: string }
+
+export default function StoryStack({ stories, ariaLabel }: Props) {
+  const rootRef = useRef<HTMLDivElement>(null)
+  const reduced = useReducedMotion()
+
+  useLayoutEffect(() => {
+    const root = rootRef.current
+    if (!root || reduced) return
+    const cards = gsap.utils.toArray<HTMLElement>('.story-stack__item', root)
+    const context = gsap.context(() => {
+      cards.forEach((card, index) => {
+        const surface = card.querySelector<HTMLElement>('.story-stack__surface')
+        const image = card.querySelector<HTMLElement>('.story-stack__image img')
+        const next = cards[index + 1]
+        if (!surface || !image) return
+
+        gsap.fromTo(surface,
+          { x: index % 2 ? 86 : -86, opacity: 0, rotateZ: index % 2 ? 1 : -1 },
+          { x: 0, opacity: 1, rotateZ: 0, ease: 'none', scrollTrigger: {
+            trigger: card, start: 'top 92%', end: 'top 55%', scrub: .65, invalidateOnRefresh: true,
+          } },
+        )
+        gsap.fromTo(image, { scale: 1.09 }, { scale: 1, ease: 'none', scrollTrigger: {
+          trigger: card, start: 'top bottom', end: 'bottom top', scrub: true,
+        } })
+        if (next) {
+          gsap.to(surface, { scale: .955, filter: 'brightness(.7) saturate(.74)', ease: 'none', scrollTrigger: {
+            trigger: next, start: 'top 88%', end: 'top 16%', scrub: true, invalidateOnRefresh: true,
+          } })
+        }
+      })
+    }, root)
+    return () => context.revert()
+  }, [reduced, stories])
+
+  return (
+    <div ref={rootRef} className="story-stack" aria-label={ariaLabel}>
+      {stories.map((story, index) => (
+        <article
+          className="story-stack__item"
+          key={story.index}
+          style={{ '--stack-index': index } as CSSProperties}
+        >
+          <div className="story-stack__surface" data-cursor-target data-cursor-label={story.category}>
+            <div className="story-stack__image">
+              <img src={story.image} alt="" loading="lazy" style={{ objectPosition: story.position }} />
+            </div>
+            <div className="story-stack__veil" aria-hidden="true" />
+            <div className="story-stack__content">
+              <p>{story.index} / {story.category}</p>
+              <h3>{story.title.split('\n').map((line) => <span key={line}>{line}</span>)}</h3>
+              <span>{story.description}</span>
+            </div>
+            <p className="story-stack__count">{story.count}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  )
+}
