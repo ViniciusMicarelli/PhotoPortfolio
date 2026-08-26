@@ -11,7 +11,10 @@ export type Story = {
   index: string
   category: string
   title: string
+  lead: string
   description: string
+  momentsLabel: string
+  moments: string[]
   count: string
   image: string
   position?: string
@@ -191,21 +194,33 @@ const pt: PortfolioContent = {
   },
   stories: {
     eyebrow: 'Histórias selecionadas',
-    title: ['O tempo passa.', 'O afeto deixa vestígios.'],
-    closing: 'Três capítulos sobre pessoas, vínculos e alegria em movimento.',
+    title: ['Toda fotografia', 'pode virar uma casa.'],
+    closing: 'Três histórias sobre presença, pertencimento e a alegria que insiste em ficar.',
     regionLabel: 'Coleções fotográficas',
     items: [
       {
         index: '01', category: 'Retratos', title: 'Manhãs\nquietas',
-        description: 'Luz suave, rostos sinceros e nada com pressa.', count: '12 quadros', image: images.portrait,
+        lead: 'Antes que o dia fique cheio de palavras.',
+        description: 'A luz chega primeiro. Depois, o rosto relaxa, o silêncio ganha forma e um retrato aparece sem pedir pose. Esta história observa quem somos quando ninguém está tentando parecer alguma coisa.',
+        momentsLabel: 'Pequenos sinais',
+        moments: ['a luz que entra', 'o gesto que repousa', 'o olhar que permanece'],
+        count: 'Capítulo 01 / 03', image: images.portrait,
       },
       {
         index: '02', category: 'Família', title: 'Entre\ngerações',
-        description: 'Gestos e olhares que atravessam o tempo.', count: '18 quadros', image: images.family, position: 'center 44%',
+        lead: 'Uma casa guarda seus anos nas mãos de quem vive nela.',
+        description: 'Os mais velhos reconhecem gestos que os mais novos ainda estão aprendendo. Entre uma conversa e outra, aparecem semelhanças, cuidados e risos que atravessam o tempo sem precisar de explicação.',
+        momentsLabel: 'O que atravessa',
+        moments: ['mãos que ensinam', 'risos herdados', 'presenças que continuam'],
+        count: 'Capítulo 02 / 03', image: images.family, position: 'center 44%',
       },
       {
         index: '03', category: 'Celebração', title: 'Todo o\nbom barulho',
-        description: 'Movimento, carinho e alegria sem vontade de ficar parada.', count: '24 quadros', image: images.celebration,
+        lead: 'Quando a alegria deixa de caber no enquadramento.',
+        description: 'Há abraços que chegam correndo, brindes fora de hora e gargalhadas que puxam outras gargalhadas. Esta história não procura organizar a festa — procura guardar a energia de estar junto.',
+        momentsLabel: 'Ainda dá para ouvir',
+        moments: ['o abraço que chega', 'a dança improvisada', 'o riso depois do clique'],
+        count: 'Capítulo 03 / 03', image: images.celebration,
       },
     ],
   },
@@ -315,12 +330,30 @@ const en: PortfolioContent = {
     aria: 'Interactive three-dimensional model of a photographic camera',
   },
   stories: {
-    eyebrow: 'Selected stories', title: ['Time passes.', 'Affection leaves traces.'],
-    closing: 'Three chapters about people, connection, and joy in motion.', regionLabel: 'Photography collections',
+    eyebrow: 'Selected stories', title: ['Every photograph', 'can become a home.'],
+    closing: 'Three stories about presence, belonging, and the kind of joy that insists on staying.', regionLabel: 'Photography collections',
     items: [
-      { index: '01', category: 'Portraits', title: 'Quiet\nmornings', description: 'Soft light, honest faces, nothing hurried.', count: '12 frames', image: images.portrait },
-      { index: '02', category: 'Family', title: 'Between\ngenerations', description: 'The gestures and glances that travel through time.', count: '18 frames', image: images.family, position: 'center 44%' },
-      { index: '03', category: 'Celebration', title: 'All the\ngood noise', description: 'Movement, affection, and joy refusing to stand still.', count: '24 frames', image: images.celebration },
+      {
+        index: '01', category: 'Portraits', title: 'Quiet\nmornings',
+        lead: 'Before the day becomes full of words.',
+        description: 'Light arrives first. Then the face relaxes, silence takes shape, and a portrait appears without asking for a pose. This story notices who we are when no one is trying to look like anything.',
+        momentsLabel: 'Small signs', moments: ['the light coming in', 'the gesture at rest', 'the gaze that remains'],
+        count: 'Chapter 01 / 03', image: images.portrait,
+      },
+      {
+        index: '02', category: 'Family', title: 'Between\ngenerations',
+        lead: 'A home keeps its years in the hands of those who live there.',
+        description: 'The older ones recognize gestures the younger ones are still learning. Between one conversation and the next, likenesses, care, and laughter cross time without needing an explanation.',
+        momentsLabel: 'What carries through', moments: ['hands that teach', 'inherited laughter', 'presences that continue'],
+        count: 'Chapter 02 / 03', image: images.family, position: 'center 44%',
+      },
+      {
+        index: '03', category: 'Celebration', title: 'All the\ngood noise',
+        lead: 'When joy no longer fits inside the frame.',
+        description: 'There are hugs that arrive running, toasts at the wrong moment, and laughter that pulls more laughter behind it. This story does not try to organize the party—it keeps the energy of being together.',
+        momentsLabel: 'You can still hear', moments: ['the arriving embrace', 'the improvised dance', 'the laugh after the click'],
+        count: 'Chapter 03 / 03', image: images.celebration,
+      },
     ],
   },
   archive: {

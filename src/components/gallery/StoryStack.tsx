@@ -81,7 +81,18 @@ export default function StoryStack({ stories, ariaLabel }: Props) {
             <div className="story-stack__content">
               <p>{story.index} / {story.category}</p>
               <h3>{story.title.split('\n').map((line) => <span key={line}>{line}</span>)}</h3>
-              <span>{story.description}</span>
+              <div className="story-stack__narrative">
+                <strong>{story.lead}</strong>
+                <span>{story.description}</span>
+              </div>
+              <div className="story-stack__moments">
+                <p>{story.momentsLabel}</p>
+                <ol>
+                  {story.moments.map((moment, momentIndex) => (
+                    <li key={moment}><i>{String(momentIndex + 1).padStart(2, '0')}</i><span>{moment}</span></li>
+                  ))}
+                </ol>
+              </div>
             </div>
             <p className="story-stack__count">{story.count}</p>
           </div>
