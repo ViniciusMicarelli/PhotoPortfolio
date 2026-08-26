@@ -334,8 +334,18 @@ function App() {
                 <span>{content.labels.contactIndex}</span>
                 <p>{content.contact.availability}</p>
                 <div className="contact__actions">
-                  <button type="button" disabled><Mail size={17} aria-hidden="true" />{content.contact.primary}<ArrowUpRight size={15} aria-hidden="true" /></button>
-                  <button type="button" disabled><AtSign size={17} aria-hidden="true" />{content.contact.secondary}<ArrowUpRight size={15} aria-hidden="true" /></button>
+                  <button type="button" disabled><Mail size={17} aria-hidden="true" />{content.contact.primary}</button>
+                  <a
+                    href={content.contact.instagramHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${content.contact.secondary}: ${content.contact.instagramHandle}`}
+                    data-cursor-target
+                  >
+                    <AtSign size={17} aria-hidden="true" />
+                    <span><small>{content.contact.secondary}</small>{content.contact.instagramHandle}</span>
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
                 </div>
               </div>
             </BorderGlow>

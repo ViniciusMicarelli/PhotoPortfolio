@@ -1,4 +1,4 @@
-# Luz que Fica — PhotoPortfolio
+# Adriana Freitas — PhotoPortfolio
 
 An animated, bilingual photography portfolio created to celebrate a personal way of
 seeing light, people, and everyday stories.
@@ -54,9 +54,9 @@ PhotoPortfolio/
 ## Content
 
 Localized content and temporary Unsplash images live in
-`src/content/portfolio.ts`. Replace the working “Luz que Fica” name, biography,
-contact information, and photo URLs there when the photographer's final material is
-available.
+`src/content/portfolio.ts`. Adriana Freitas and her Instagram profile are now wired
+into the identity; replace the biography, remaining contact information, and photo
+URLs there when her final material is available.
 
 The original component inbox remains in `component-drop/`. Production components live
 in `src/components/`; see `src/components/README.md` for placement rules.

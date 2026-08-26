@@ -25,13 +25,14 @@ The refactor is implemented in the current application:
 - Near-viewport mounting for WebGL effects plus reduced-motion and mobile fallbacks.
 - Branded 1200×630 social-preview artwork and localized Open Graph/X metadata.
 
-Final personal content—her professional name, photographs, biography, contact links,
-and any real testimonials—remains intentionally replaceable rather than fabricated.
+The public identity now uses **Adriana Freitas**, with `@dkafreitas` as the first
+confirmed contact route. Her photographs, biography, remaining contact links, and any
+real testimonials remain intentionally replaceable rather than fabricated.
 
 ## Working brand platform
 
-The photographer's final public name is not available yet, so the identity must be
-easy to rename without redesigning the site.
+The photographer's confirmed public name is Adriana Freitas. The original concept
+continues as the emotional and editorial foundation rather than the visible wordmark.
 
 ### Working concept: Luz que Fica
 
@@ -41,9 +42,9 @@ easy to rename without redesigning the site.
 **Point of view:** the most meaningful photographs are often the quiet moments that
 would otherwise pass unnoticed.
 
-“Luz que Fica” is a creative direction, not a permanent business name. Once her name,
-logo preference, city, specialties, and contact details are known, the visible brand
-can become “Her Name — Fotografia” while keeping this concept as the manifesto.
+“Luz que Fica” remains the creative direction rather than the permanent business name.
+The visible brand is now “Adriana Freitas — Fotografia”, while the concept continues
+through the manifesto and voice.
 
 ### Voice
 
@@ -457,10 +458,9 @@ layout rewrite.
 
 Implementation can begin with placeholders, but final publication needs:
 
-- Her public/professional name and preferred brand spelling.
 - City/region and the kinds of photography she wants to offer or share.
 - A short biography in her own words.
-- Preferred contact routes and Instagram profile.
+- Preferred contact routes beyond the confirmed Instagram profile (`@dkafreitas`).
 - 12–20 selected photographs, ideally grouped into three stories.
 - Permission and preferred wording for any real testimonial.
 

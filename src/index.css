@@ -298,8 +298,13 @@ img { display: block; max-width: 100%; }
 .contact__card > span { color: var(--clay); font-size: .58rem; letter-spacing: .17em; text-transform: uppercase; }
 .contact__card > p { margin: auto 0 3rem; max-width: 25rem; font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 3.1rem); line-height: 1.15; }
 .contact__actions { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
-.contact__actions button { display: flex; align-items: center; gap: .55rem; justify-content: center; min-height: 3.2rem; padding: .8rem 1rem; color: rgb(255 249 239 / 48%); background: rgb(255 249 239 / 5%); border: 1px solid rgb(255 249 239 / 11%); border-radius: .6rem; font-size: .65rem; font-weight: 620; letter-spacing: .08em; }
-.contact__actions button svg:last-child { margin-left: auto; }
+.contact__actions button, .contact__actions a { display: flex; align-items: center; gap: .55rem; justify-content: center; min-height: 3.2rem; padding: .8rem 1rem; border: 1px solid rgb(255 249 239 / 11%); border-radius: .6rem; font-size: .65rem; font-weight: 620; letter-spacing: .08em; }
+.contact__actions button { color: rgb(255 249 239 / 38%); background: rgb(255 249 239 / 4%); }
+.contact__actions a { color: var(--ink); background: var(--flash); border-color: var(--flash); transition: color .25s ease, background-color .25s ease, transform .25s ease; }
+.contact__actions a:hover { color: var(--flash); background: var(--clay); border-color: var(--clay); transform: translateY(-2px); }
+.contact__actions a span { display: grid; gap: .15rem; line-height: 1.05; }
+.contact__actions a small { font-size: .48rem; font-weight: 650; letter-spacing: .13em; text-transform: uppercase; opacity: .62; }
+.contact__actions button svg:last-child, .contact__actions a svg:last-child { margin-left: auto; }
 
 .site-footer { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem; align-items: center; padding: 2rem var(--page-padding); color: rgb(255 249 239 / 52%); background: #090806; border-top: 1px solid var(--line-dark); font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; }
 .site-footer > div { display: flex; align-items: center; gap: .6rem; color: var(--flash); }

@@ -113,6 +113,8 @@ export type PortfolioContent = {
     primary: string
     secondary: string
     availability: string
+    instagramHandle: string
+    instagramHref: string
   }
   footer: { note: string; back: string }
 }
@@ -138,10 +140,10 @@ const images = {
 const pt: PortfolioContent = {
   locale: 'pt',
   meta: {
-    title: 'Luz que Fica — Fotografia afetiva',
-    description: 'Um portfólio fotográfico sobre luz, afeto e as histórias que merecem permanecer.',
+    title: 'Adriana Freitas — Fotografia afetiva',
+    description: 'O portfólio de Adriana Freitas: fotografia sobre luz, afeto e as histórias que merecem permanecer.',
   },
-  brand: { name: 'Luz que Fica', descriptor: 'Fotografia afetiva' },
+  brand: { name: 'Adriana Freitas', descriptor: 'Fotografia afetiva' },
   nav: [
     { label: 'Início', href: '#inicio' },
     { label: 'Histórias', href: '#historias' },
@@ -264,8 +266,10 @@ const pt: PortfolioContent = {
     eyebrow: 'Vamos conversar',
     title: ['Vamos guardar', 'uma história juntos?'],
     copy: 'Retratos, famílias e celebrações fotografados com calma, afeto e presença.',
-    primary: 'Escrever uma mensagem', secondary: 'Ver no Instagram',
-    availability: 'Detalhes de contato serão adicionados na versão final.',
+    primary: 'Contato em breve', secondary: 'Ver no Instagram',
+    availability: 'Acompanhe novos olhares, retratos e histórias no Instagram.',
+    instagramHandle: '@dkafreitas',
+    instagramHref: 'https://www.instagram.com/dkafreitas/',
   },
   footer: { note: 'Feito para celebrar um jeito de olhar o mundo.', back: 'Voltar para a luz' },
 }
@@ -274,10 +278,10 @@ const en: PortfolioContent = {
   ...pt,
   locale: 'en',
   meta: {
-    title: 'Light That Remains — Intimate photography',
-    description: 'A photography portfolio about light, affection, and the stories worth preserving.',
+    title: 'Adriana Freitas — Intimate photography',
+    description: 'Adriana Freitas’s portfolio: photography about light, affection, and the stories worth preserving.',
   },
-  brand: { name: 'Light That Remains', descriptor: 'Intimate photography' },
+  brand: { name: 'Adriana Freitas', descriptor: 'Intimate photography' },
   nav: [
     { label: 'Home', href: '#inicio' }, { label: 'Stories', href: '#historias' },
     { label: 'Archive', href: '#arquivo' }, { label: 'Highlights', href: '#destaques' },
@@ -368,8 +372,10 @@ const en: PortfolioContent = {
   contact: {
     eyebrow: 'Let’s talk', title: ['Shall we preserve', 'a story together?'],
     copy: 'Portraits, families, and celebrations photographed with calm, affection, and presence.',
-    primary: 'Write a message', secondary: 'See Instagram',
-    availability: 'Contact details will be added in the final version.',
+    primary: 'Contact coming soon', secondary: 'See Instagram',
+    availability: 'Follow new perspectives, portraits, and stories on Instagram.',
+    instagramHandle: '@dkafreitas',
+    instagramHref: 'https://www.instagram.com/dkafreitas/',
   },
   footer: { note: 'Made to celebrate a way of seeing the world.', back: 'Back to the light' },
 }
