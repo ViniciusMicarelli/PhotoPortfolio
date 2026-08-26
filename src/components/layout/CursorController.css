@@ -1,5 +1,7 @@
 .brand-cursor {
   --cursor-color: var(--flash, #fff9ef);
+  --cursor-contrast: rgb(18 17 15 / 55%);
+  --cursor-label-bg: rgb(18 17 15 / 78%);
   position: fixed;
   top: 0;
   left: 0;
@@ -13,9 +15,9 @@
 }
 
 .brand-cursor.is-visible { opacity: 1; }
-.brand-cursor.tone-ink { --cursor-color: #12110f; }
-.brand-cursor.tone-paper { --cursor-color: #fff9ef; }
-.brand-cursor.tone-clay { --cursor-color: #b86d52; }
+.brand-cursor.tone-ink { --cursor-color: #12110f; --cursor-contrast: rgb(255 249 239 / 70%); --cursor-label-bg: rgb(255 249 239 / 84%); }
+.brand-cursor.tone-paper { --cursor-color: #fff9ef; --cursor-contrast: rgb(18 17 15 / 65%); --cursor-label-bg: rgb(18 17 15 / 80%); }
+.brand-cursor.tone-clay { --cursor-color: #b86d52; --cursor-contrast: rgb(255 249 239 / 72%); --cursor-label-bg: rgb(18 17 15 / 82%); }
 
 .brand-cursor__dot {
   position: absolute;
@@ -25,7 +27,7 @@
   border-radius: 50%;
   background: currentColor;
   transform: translate(-50%, -50%);
-  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 12%, transparent);
+  box-shadow: 0 0 0 1px var(--cursor-contrast), 0 0 0 4px color-mix(in srgb, currentColor 12%, transparent);
   transition: transform 240ms cubic-bezier(.16, 1, .3, 1), background-color 180ms ease;
 }
 
@@ -37,6 +39,7 @@
   height: 32px;
   overflow: visible;
   color: inherit;
+  filter: drop-shadow(0 0 1px var(--cursor-contrast));
   transform: translate(-50%, -50%);
   transition: width 350ms cubic-bezier(.16, 1, .3, 1), height 350ms cubic-bezier(.16, 1, .3, 1), opacity 180ms ease;
 }
@@ -74,6 +77,10 @@
   top: 30px;
   left: 0;
   width: max-content;
+  padding: .28rem .42rem;
+  color: var(--cursor-color);
+  background: var(--cursor-label-bg);
+  border-radius: .25rem;
   font-size: 9px;
   font-weight: 650;
   letter-spacing: .18em;

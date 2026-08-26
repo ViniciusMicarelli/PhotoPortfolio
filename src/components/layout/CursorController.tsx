@@ -10,6 +10,7 @@ const surfaceTone: Record<string, CursorTone> = {
 
 export default function CursorController() {
   const rootRef = useRef<HTMLDivElement>(null)
+  const pointRef = useRef({ x: 0, y: 0, ready: false })
   const [tone, setTone] = useState<CursorTone>('paper')
   const [label, setLabel] = useState('')
   const [active, setActive] = useState(false)
@@ -25,18 +26,55 @@ export default function CursorController() {
     const moveX = gsap.quickTo(cursor, 'x', { duration: 0.16, ease: 'power3.out' })
     const moveY = gsap.quickTo(cursor, 'y', { duration: 0.16, ease: 'power3.out' })
 
+    let refreshFrame = 0
+
+    const toneFromBackground = (elements: Element[]): CursorTone => {
+      for (const element of elements) {
+        let current: Element | null = element
+        while (current && current !== document.documentElement) {
+          const match = getComputedStyle(current).backgroundColor.match(/[\d.]+/g)?.map(Number)
+          if (match && match.length >= 3 && (match[3] ?? 1) > .35) {
+            const [red, green, blue] = match
+            const luminance = (.2126 * red + .7152 * green + .0722 * blue) / 255
+            return luminance > .54 ? 'ink' : 'paper'
+          }
+          current = current.parentElement
+        }
+      }
+      return 'paper'
+    }
+
+    const refreshAtPoint = () => {
+      refreshFrame = 0
+      const point = pointRef.current
+      if (!point.ready) return
+      const elements = document.elementsFromPoint(point.x, point.y)
+        .filter((element) => !cursor.contains(element))
+      const target = elements
+        .map((element) => element.closest<HTMLElement>('[data-cursor-target]'))
+        .find(Boolean)
+      const themedSurface = elements
+        .map((element) => element.closest<HTMLElement>('[data-cursor-theme]'))
+        .find(Boolean)
+
+      setTone(themedSurface
+        ? (surfaceTone[themedSurface.dataset.cursorTheme ?? 'dark'] ?? 'paper')
+        : toneFromBackground(elements))
+      setActive(Boolean(target))
+      setLabel(target?.dataset.cursorLabel ?? '')
+    }
+
+    const requestRefresh = () => {
+      if (!refreshFrame) refreshFrame = window.requestAnimationFrame(refreshAtPoint)
+    }
+
     const onMove = (event: PointerEvent) => {
       document.documentElement.classList.add('has-custom-cursor')
       moveX(event.clientX)
       moveY(event.clientY)
       cursor.classList.add('is-visible')
-
-      const target = (event.target as Element | null)?.closest<HTMLElement>('[data-cursor-target]')
-      const surface = document.elementFromPoint(event.clientX, event.clientY)
-        ?.closest<HTMLElement>('[data-cursor-theme]')
-      setTone(surfaceTone[surface?.dataset.cursorTheme ?? 'dark'] ?? 'paper')
-      setActive(Boolean(target))
-      setLabel(target?.dataset.cursorLabel ?? '')
+      pointRef.current = { x: event.clientX, y: event.clientY, ready: true }
+      refreshAtPoint()
     }
     const onLeave = () => cursor.classList.remove('is-visible')
     const onDown = () => cursor.classList.add('is-pressed')
@@ -52,14 +90,19 @@ export default function CursorController() {
     window.addEventListener('pointerdown', onDown, { passive: true })
     window.addEventListener('pointerup', onUp, { passive: true })
     window.addEventListener('keydown', onKey)
+    window.addEventListener('scroll', requestRefresh, { passive: true, capture: true })
+    window.addEventListener('resize', requestRefresh, { passive: true })
 
     return () => {
+      if (refreshFrame) window.cancelAnimationFrame(refreshFrame)
       document.documentElement.classList.remove('has-custom-cursor')
       window.removeEventListener('pointermove', onMove)
       document.documentElement.removeEventListener('mouseleave', onLeave)
       window.removeEventListener('pointerdown', onDown)
       window.removeEventListener('pointerup', onUp)
       window.removeEventListener('keydown', onKey)
+      window.removeEventListener('scroll', requestRefresh, { capture: true })
+      window.removeEventListener('resize', requestRefresh)
     }
   }, [])
 

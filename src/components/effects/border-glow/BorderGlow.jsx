@@ -33,21 +33,6 @@ function buildGradientVars(colors) {
   return vars;
 }
 
-function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
-function easeInCubic(x) { return x * x * x; }
-
-function animateValue({ start = 0, end = 100, duration = 1000, delay = 0, ease = easeOutCubic, onUpdate, onEnd }) {
-  const t0 = performance.now() + delay;
-  function tick() {
-    const elapsed = performance.now() - t0;
-    const t = Math.min(elapsed / duration, 1);
-    onUpdate(start + (end - start) * ease(t));
-    if (t < 1) requestAnimationFrame(tick);
-    else if (onEnd) onEnd();
-  }
-  setTimeout(() => requestAnimationFrame(tick), delay);
-}
-
 const BorderGlow = ({
   children,
   className = '',
@@ -59,6 +44,7 @@ const BorderGlow = ({
   glowIntensity = 1.0,
   coneSpread = 25,
   animated = false,
+  continuous = false,
   colors = ['#c084fc', '#f472b6', '#38bdf8'],
   fillOpacity = 0.5,
 }) => {
@@ -107,33 +93,52 @@ const BorderGlow = ({
   }, [getEdgeProximity, getCursorAngle]);
 
   useEffect(() => {
-    if (!animated || !cardRef.current) return;
+    if ((!animated && !continuous) || !cardRef.current) return;
     const card = cardRef.current;
-    const angleStart = 110;
-    const angleEnd = 465;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let frame = 0;
+    let inView = true;
+    const startedAt = performance.now();
+    const observer = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; });
+    observer.observe(card);
     card.classList.add('sweep-active');
-    card.style.setProperty('--cursor-angle', `${angleStart}deg`);
 
-    animateValue({ duration: 500, onUpdate: v => card.style.setProperty('--edge-proximity', v) });
-    animateValue({ ease: easeInCubic, duration: 1500, end: 50, onUpdate: v => {
-      card.style.setProperty('--cursor-angle', `${(angleEnd - angleStart) * (v / 100) + angleStart}deg`);
-    }});
-    animateValue({ ease: easeOutCubic, delay: 1500, duration: 2250, start: 50, end: 100, onUpdate: v => {
-      card.style.setProperty('--cursor-angle', `${(angleEnd - angleStart) * (v / 100) + angleStart}deg`);
-    }});
-    animateValue({ ease: easeInCubic, delay: 2500, duration: 1500, start: 100, end: 0,
-      onUpdate: v => card.style.setProperty('--edge-proximity', v),
-      onEnd: () => card.classList.remove('sweep-active'),
-    });
-  }, [animated]);
+    const tick = (now) => {
+      if (inView && !document.hidden) {
+        const elapsed = now - startedAt;
+        const progress = continuous ? (elapsed % 9000) / 9000 : Math.min(elapsed / 4000, 1);
+        const angle = 115 + progress * 360;
+        const proximity = continuous
+          ? 76 + Math.sin(progress * Math.PI * 2) * 10
+          : Math.sin(progress * Math.PI) * 92;
+        card.style.setProperty('--cursor-angle', `${angle.toFixed(3)}deg`);
+        card.style.setProperty('--edge-proximity', `${proximity.toFixed(3)}`);
+      }
+      if (continuous || now - startedAt < 4000) frame = requestAnimationFrame(tick);
+      else card.classList.remove('sweep-active');
+    };
+
+    if (reduced) {
+      card.style.setProperty('--cursor-angle', '135deg');
+      card.style.setProperty('--edge-proximity', '72');
+    } else {
+      frame = requestAnimationFrame(tick);
+    }
+
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      observer.disconnect();
+      card.classList.remove('sweep-active');
+    };
+  }, [animated, continuous]);
 
   const glowVars = buildGlowVars(glowColor, glowIntensity);
 
   return (
     <div
       ref={cardRef}
-      onPointerMove={handlePointerMove}
-      className={`border-glow-card ${className}`}
+      onPointerMove={continuous ? undefined : handlePointerMove}
+      className={`border-glow-card ${continuous ? 'is-continuous' : ''} ${className}`}
       style={{
         '--card-bg': backgroundColor,
         '--edge-sensitivity': edgeSensitivity,

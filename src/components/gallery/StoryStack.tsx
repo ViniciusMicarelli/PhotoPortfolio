@@ -73,7 +73,7 @@ export default function StoryStack({ stories, ariaLabel }: Props) {
           key={story.index}
           style={{ '--stack-index': index } as CSSProperties}
         >
-          <div className="story-stack__surface" data-cursor-target data-cursor-label={story.category}>
+          <div className="story-stack__surface" data-cursor-theme="dark" data-cursor-target data-cursor-label={story.category}>
             <div className="story-stack__image">
               <img src={story.image} alt="" loading="lazy" style={{ objectPosition: story.position }} />
             </div>

@@ -155,7 +155,7 @@ function App() {
           </Reveal>
           <div className="manifesto__rule" aria-hidden="true" />
           <Reveal className="manifesto__body" from="right">
-            <figure className="manifesto__image" data-cursor-target data-cursor-label={content.labels.cursorView}>
+            <figure className="manifesto__image" data-cursor-theme="dark" data-cursor-target data-cursor-label={content.labels.cursorView}>
               <img src={portfolioImages.manifesto} alt={content.manifesto.imageAlt} loading="lazy" />
               <figcaption><span>02 / 08</span>{content.manifesto.caption}</figcaption>
             </figure>
@@ -309,7 +309,7 @@ function App() {
               </Suspense>
             </NearViewport>
           </div>
-          <Reveal className="about__portrait" from="left">
+          <Reveal className="about__portrait" from="left" data-cursor-theme="dark">
             <img src={portfolioImages.photographer} alt={content.about.portraitAlt} loading="lazy" />
             <span>{content.labels.behindLens}</span>
           </Reveal>
@@ -329,23 +329,25 @@ function App() {
             <p>{content.contact.copy}</p>
           </Reveal>
           <Reveal className="contact__card-wrap" from="right">
-            <BorderGlow edgeSensitivity={34} glowColor="18 44 64" backgroundColor="#1a1815" borderRadius={24} glowRadius={34} glowIntensity={0.72} coneSpread={22} animated colors={['#b86d52', '#8e9a84', '#fff9ef']} fillOpacity={0.2}>
+            <BorderGlow edgeSensitivity={30} glowColor="18 44 64" backgroundColor="#1a1815" borderRadius={24} glowRadius={40} glowIntensity={0.78} coneSpread={25} continuous colors={['#b86d52', '#8e9a84', '#fff9ef']} fillOpacity={0.18}>
               <div className="contact__card">
                 <span>{content.labels.contactIndex}</span>
                 <p>{content.contact.availability}</p>
                 <div className="contact__actions">
-                  <button type="button" disabled><Mail size={17} aria-hidden="true" />{content.contact.primary}</button>
                   <a
+                    className="contact__primary-cta"
                     href={content.contact.instagramHref}
                     target="_blank"
                     rel="noreferrer"
                     aria-label={`${content.contact.secondary}: ${content.contact.instagramHandle}`}
+                    data-cursor-theme="light"
                     data-cursor-target
                   >
-                    <AtSign size={17} aria-hidden="true" />
-                    <span><small>{content.contact.secondary}</small>{content.contact.instagramHandle}</span>
-                    <ArrowUpRight size={15} aria-hidden="true" />
+                    <i><AtSign size={19} aria-hidden="true" /></i>
+                    <span><small>{content.contact.secondary}</small><strong>{content.contact.instagramHandle}</strong></span>
+                    <b><ArrowUpRight size={18} aria-hidden="true" /></b>
                   </a>
+                  <p className="contact__secondary-note"><Mail size={14} aria-hidden="true" />{content.contact.primary}</p>
                 </div>
               </div>
             </BorderGlow>

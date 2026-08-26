@@ -42,6 +42,10 @@
   transition: opacity 0.75s ease-in-out;
 }
 
+.border-glow-card.is-continuous {
+  box-shadow: 0 34px 90px rgb(0 0 0 / 34%), 0 0 0 1px rgb(255 249 239 / 7%);
+}
+
 /* colored mesh-gradient border */
 .border-glow-card::before {
   border: 1px solid transparent;

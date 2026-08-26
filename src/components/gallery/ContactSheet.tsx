@@ -197,7 +197,7 @@ export default function ContactSheet({ items, labels }: Props) {
       </div>
 
       {selected !== null && (
-        <div className="lightbox" role="dialog" aria-modal="true" aria-label={items[selected].caption} onWheel={handleWheel}>
+        <div className="lightbox" role="dialog" aria-modal="true" aria-label={items[selected].caption} onWheel={handleWheel} data-cursor-theme="dark">
           <div ref={backdropRef} className="lightbox__backdrop" onClick={close} />
           <div ref={frameRef} className="lightbox__frame" onPointerDown={handlePointerDown} onPointerUp={handlePointerUp}>
             <div className="lightbox__media">
